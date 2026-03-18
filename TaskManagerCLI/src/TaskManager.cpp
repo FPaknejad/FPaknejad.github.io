@@ -168,17 +168,30 @@ void TaskManager::sortByPriority(){
     });
 }
 
-void TaskManager::changePriority(int taskIndex, Task::Priority newPriority) {
+void TaskManager::errorCheck(int index){}
+
+void TaskManager::changePriority() {
+    int taskIndex;
+    int newPriority;
+
+    std::cout << "Enter task index to change priority: " << std::flush;
+    std::cin >> taskIndex;
+    std::cout << "Enter new priority (1. Low, 2. Medium, 3. High): " << std::flush;
+    std::cin >> newPriority;
+    if (std::cin.fail() || newPriority < 1 || newPriority > 3) {
+        std::cin.clear(); // clear error state
+        std::cin.ignore(1000, '\n'); // discard bad input
+        std::cout << "Invalid input. Please enter a valid number.\n"<<std::flush;;
+    }
     if (taskIndex < 0 || taskIndex >= static_cast<int>(taskList.size())) {
         std::cout << "Invalid task index.\n" << std::flush;
         return;
     }
-    taskList[taskIndex].setPriority(newPriority);
+    taskList[taskIndex].setPriority(static_cast<Task::Priority>(newPriority - 1));
 }
 
 int TaskManager:: runMenu(){
-    
-    
+
     int menuIndex;
     TaskRepository concreteRepo;
     repo = &concreteRepo;
@@ -225,22 +238,8 @@ int TaskManager:: runMenu(){
                     sortByPriority();
                     break;
                 case 9:
-                    int index;
-                    int p;
-                    std::cout << "Enter task index to change priority: " << std::flush;
-                    std::cin >> index;
-                    std::cout << "Enter new priority (0. Low, 1. Medium, 2. High): " << std::flush;
-                    std::cin >> p;
-                    if (std::cin.fail() || p < 0 || p > 2) {
-                        std::cin.clear(); // clear error state
-                        std::cin.ignore(1000, '\n'); // discard bad input
-                        std::cout << "Invalid input. Please enter a valid number.\n"<<std::flush;
-                        break;
-                    }
-                    changePriority(index - 1, static_cast<Task::Priority>(p));
+                    changePriority();
                     break;
-
-                
                 default:
                     break;
             }

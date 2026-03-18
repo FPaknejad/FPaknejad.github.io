@@ -7,7 +7,6 @@
 // Main — app entry
 // wires everything together (creates repo, manager, UI)
 
-#include <stdio.h>
 #include <iostream>
 #include "Task.h"
 #include <vector>

@@ -60,3 +60,5 @@ coverage/
 *.ilk
 PipeNetwork/pipenetwork/pipenetwork.vcxproj
 PipeNetwork/pipenetwork.sln
+TaskManagerCLI/tasks.txt
+TaskManagerCLI/tasks.txt

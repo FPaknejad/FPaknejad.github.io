@@ -34,16 +34,16 @@ public:
 //void sortByPriority();
 //void changePriority(size_t index, Task::Priority priority);
     const std::vector<Task>& getTasks() const;
-    //int runMenu();
+    int runMenu();
     void addTask();
-   // void listTasks() const;
+    void listTasks() const;
     void markTaskDone();
     void deleteTask();
-    //void filterTasks() const;
-   // void editTaskTitle();
+    void filterTasks() const;
+    void editTaskTitle();
     void sortByPriority();
-    void changePriority(int taskIndex, Task::Priority newPriority);
-
+    void changePriority();
+    void errorCheck(int index);
     void setRepository(ITaskRepository* customRepo);
     void addTask(const std::string& title, bool done = false);  // for testing
     
